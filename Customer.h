@@ -3,6 +3,7 @@
 
 #include "User.h"
 
+// Customer class derived from User
 class Customer : public User
 {
 private:
@@ -10,6 +11,7 @@ private:
     int orderCount;
     int capacity;
 
+    // Expands the array when it becomes full
     void resizeArray();
 
 public:

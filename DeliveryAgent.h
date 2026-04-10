@@ -3,6 +3,7 @@
 
 #include "User.h"
 
+// Delivery agent class derived from User
 class DeliveryAgent : public User
 {
 private:

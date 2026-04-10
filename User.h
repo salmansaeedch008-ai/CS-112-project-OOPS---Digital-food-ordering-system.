@@ -7,6 +7,7 @@
 
 using namespace std;
 
+// Base class for all users in the system
 class User
 {
 protected:
@@ -38,6 +39,8 @@ public:
     void setAddress(string address);
     void setPhone(string phone);
 
+    // Virtual so child classes can show their own profile format
     virtual void showProfile() const;
 };
+
 #endif

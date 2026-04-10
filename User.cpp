@@ -1,5 +1,6 @@
 #include "User.h"
 
+// Default constructor
 User::User()
 {
     userId = 0;
@@ -11,6 +12,7 @@ User::User()
     role = UserRole::CUSTOMER;
 }
 
+// Parameterized constructor
 User::User(int userId, string name, string username, string password, string address, string phone, UserRole role)
 {
     this->userId = userId;
@@ -86,6 +88,7 @@ void User::setPhone(string phone)
     this->phone = phone;
 }
 
+// Displays common user information
 void User::showProfile() const
 {
     cout << "User ID: " << userId << endl;

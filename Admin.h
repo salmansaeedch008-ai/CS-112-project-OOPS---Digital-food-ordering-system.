@@ -3,6 +3,7 @@
 
 #include "User.h"
 
+// Admin class derived from User
 class Admin : public User
 {
 public:

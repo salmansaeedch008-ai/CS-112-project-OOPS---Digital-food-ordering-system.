@@ -1,6 +1,7 @@
 #ifndef ENUMS_H
 #define ENUMS_H
 
+// Different roles in the system
 enum class UserRole
 {
     CUSTOMER,
@@ -8,6 +9,7 @@ enum class UserRole
     DELIVERY_AGENT
 };
 
+// Different stages of an order
 enum class OrderStatus
 {
     PLACED,
@@ -18,6 +20,7 @@ enum class OrderStatus
     CANCELLED
 };
 
+// Payment result status
 enum class PaymentStatus
 {
     PENDING,
@@ -25,6 +28,7 @@ enum class PaymentStatus
     FAILED
 };
 
+// Payment methods available in the system
 enum class PaymentType
 {
     CASH,

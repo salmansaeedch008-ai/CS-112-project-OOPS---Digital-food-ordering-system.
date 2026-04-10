@@ -1,5 +1,6 @@
 #include "Customer.h"
 
+// Default constructor
 Customer::Customer() : User()
 {
     role = UserRole::CUSTOMER;
@@ -8,6 +9,7 @@ Customer::Customer() : User()
     orderHistory = new int[capacity];
 }
 
+// Parameterized constructor
 Customer::Customer(int userId, string name, string username, string password, string address, string phone)
     : User(userId, name, username, password, address, phone, UserRole::CUSTOMER)
 {
@@ -16,6 +18,7 @@ Customer::Customer(int userId, string name, string username, string password, st
     orderHistory = new int[capacity];
 }
 
+// Copy constructor for deep copy
 Customer::Customer(const Customer& other) : User(other)
 {
     capacity = other.capacity;
@@ -28,6 +31,7 @@ Customer::Customer(const Customer& other) : User(other)
     }
 }
 
+// Assignment operator for deep copy
 Customer& Customer::operator=(const Customer& other)
 {
     if (this != &other)
@@ -54,11 +58,13 @@ Customer& Customer::operator=(const Customer& other)
     return *this;
 }
 
+// Destructor to release dynamic memory
 Customer::~Customer()
 {
     delete[] orderHistory;
 }
 
+// Doubles the array size when full
 void Customer::resizeArray()
 {
     capacity *= 2;
@@ -73,6 +79,7 @@ void Customer::resizeArray()
     orderHistory = newArray;
 }
 
+// Adds a new order id to customer history
 void Customer::addOrderToHistory(int orderId)
 {
     if (orderCount == capacity)
@@ -89,6 +96,7 @@ int Customer::getOrderCount() const
     return orderCount;
 }
 
+// Returns the order id at a given index
 int Customer::getOrderAt(int index) const
 {
     if (index >= 0 && index < orderCount)
@@ -98,6 +106,7 @@ int Customer::getOrderAt(int index) const
     return -1;
 }
 
+// Shows customer details
 void Customer::showProfile() const
 {
     cout << "----- Customer Profile -----" << endl;
