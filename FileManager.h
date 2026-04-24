@@ -28,6 +28,9 @@ public:
     int loadRestaurants(Restaurant*& restaurants, int& capacity);
     void loadMenuItems(Restaurant* restaurants, int restaurantCount);
     int loadOrders(Order*& orders, int& capacity);
+    void showDeliveryAgents();
+    bool isDeliveryAgentAvailable(int agentId);
+    void updateDeliveryAgentAvailability(int agentId, bool isAvailable);
 };
 
 #endif

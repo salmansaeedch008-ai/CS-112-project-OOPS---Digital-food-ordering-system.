@@ -328,7 +328,151 @@ int FileManager::loadOrders(Order*& orders, int& capacity)
         orders[count].setDeliveryAgentId(deliveryAgentId);
         count++;
     }
+    
 
     fin.close();
     return count;
+}
+
+
+void FileManager::showDeliveryAgents()
+{
+    ifstream fin("delivery_agents.txt");
+
+    if (!fin)
+    {
+        cout << "Error opening delivery_agents.txt" << endl;
+        return;
+    }
+
+    string line;
+    bool foundAny = false;
+
+    while (getline(fin, line))
+    {
+        if (line.empty())
+            continue;
+
+        stringstream ss(line);
+
+        string idText, name, username, password, address, phone, vehicleType, availableText;
+
+        getline(ss, idText, '|');
+        getline(ss, name, '|');
+        getline(ss, username, '|');
+        getline(ss, password, '|');
+        getline(ss, address, '|');
+        getline(ss, phone, '|');
+        getline(ss, vehicleType, '|');
+        getline(ss, availableText);
+
+        cout << "Agent ID: " << idText << endl;
+        cout << "Name: " << name << endl;
+        cout << "Username: " << username << endl;
+        cout << "Address: " << address << endl;
+        cout << "Phone: " << phone << endl;
+        cout << "Vehicle Type: " << vehicleType << endl;
+        cout << "Availability: " << (availableText == "1" ? "Available" : "Not Available") << endl;
+        cout << "------------------------" << endl;
+
+        foundAny = true;
+    }
+
+    if (!foundAny)
+    {
+        cout << "No delivery agents found." << endl;
+    }
+
+    fin.close();
+}
+bool FileManager::isDeliveryAgentAvailable(int agentId)
+{
+    ifstream fin("delivery_agents.txt");
+
+    if (!fin)
+    {
+        cout << "Error opening delivery_agents.txt" << endl;
+        return false;
+    }
+
+    string line;
+    while (getline(fin, line))
+    {
+        if (line.empty())
+            continue;
+
+        stringstream ss(line);
+        string idText, name, username, password, address, phone, vehicleType, availableText;
+
+        getline(ss, idText, '|');
+        getline(ss, name, '|');
+        getline(ss, username, '|');
+        getline(ss, password, '|');
+        getline(ss, address, '|');
+        getline(ss, phone, '|');
+        getline(ss, vehicleType, '|');
+        getline(ss, availableText);
+
+        if (stoi(idText) == agentId)
+        {
+            fin.close();
+            return (availableText == "1");
+        }
+    }
+
+    fin.close();
+    return false;
+}
+
+void FileManager::updateDeliveryAgentAvailability(int agentId, bool isAvailable)
+{
+    ifstream fin("delivery_agents.txt");
+
+    if (!fin)
+    {
+        cout << "Error opening delivery_agents.txt" << endl;
+        return;
+    }
+
+    string allData = "";
+    string line;
+
+    while (getline(fin, line))
+    {
+        if (line.empty())
+            continue;
+
+        stringstream ss(line);
+        string idText, name, username, password, address, phone, vehicleType, availableText;
+
+        getline(ss, idText, '|');
+        getline(ss, name, '|');
+        getline(ss, username, '|');
+        getline(ss, password, '|');
+        getline(ss, address, '|');
+        getline(ss, phone, '|');
+        getline(ss, vehicleType, '|');
+        getline(ss, availableText);
+
+        if (stoi(idText) == agentId)
+        {
+            availableText = isAvailable ? "1" : "0";
+        }
+
+        allData += idText + "|" + name + "|" + username + "|" + password + "|" +
+                   address + "|" + phone + "|" + vehicleType + "|" + availableText + "\n";
+    }
+
+    fin.close();
+
+    ofstream fout("delivery_agents.txt");
+
+    if (!fout)
+    {
+        cout << "Error writing to delivery_agents.txt" << endl;
+        return;
+    }
+
+    fout << allData;
+    fout.close();
 }

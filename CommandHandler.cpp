@@ -142,6 +142,8 @@ bool CommandHandler::processCommand(string line)
         cout << "track_order <orderId>" << endl;
         cout << "show_orders" << endl;
         cout << "update_order_status <orderId> <placed/confirmed/preparing/out/delivered/cancelled>" << endl;
+        cout << "show_delivery_agents" << endl;
+        cout << "assign_delivery_agent <orderId> <agentId>" << endl;
         cout << "exit" << endl;
     }
     else if (command == "show_restaurants")
@@ -218,6 +220,46 @@ bool CommandHandler::processCommand(string line)
         currentCartRestaurantId = restaurantId;
         cout << "Item added to cart." << endl;
     }
+    else if (command == "assign_delivery_agent")
+    {
+        int orderId, agentId;
+        ss >> orderId >> agentId;
+
+        if (ss.fail())
+        {
+            cout << "Usage: assign_delivery_agent <orderId> <agentId>" << endl;
+            return true;
+        }
+
+        int index = findOrderIndexById(orderId);
+
+        if (index == -1)
+        {
+            cout << "Order not found." << endl;
+            return true;
+        }
+
+        if (orders[index].getDeliveryAgentId() != -1)
+        {
+            cout << "This order already has a delivery agent assigned." << endl;
+            return true;
+        }
+
+        if (!fileManager.isDeliveryAgentAvailable(agentId))
+        {
+            cout << "Delivery agent is not available or does not exist." << endl;
+            return true;
+        }
+
+        orders[index].setDeliveryAgentId(agentId);
+        fileManager.updateDeliveryAgentAvailability(agentId, false);
+
+        cout << "Delivery agent assigned successfully." << endl;
+    }
+    else if (command == "show_delivery_agents")
+    {
+        fileManager.showDeliveryAgents();
+    }
     else if (command == "view_cart")
     {
         cart.displayCart();
@@ -251,6 +293,7 @@ bool CommandHandler::processCommand(string line)
             paymentType = PaymentType::CASH;
         else if (paymentText == "card")
             paymentType = PaymentType::CARD;
+
         else
         {
             cout << "Invalid payment type. Use cash or card." << endl;
@@ -348,9 +391,25 @@ bool CommandHandler::processCommand(string line)
         else if (statusText == "out")
             orders[index].setStatus(OrderStatus::OUT_FOR_DELIVERY);
         else if (statusText == "delivered")
+        {
             orders[index].setStatus(OrderStatus::DELIVERED);
+
+            int agentId = orders[index].getDeliveryAgentId();
+            if (agentId != -1)
+            {
+                fileManager.updateDeliveryAgentAvailability(agentId, true);
+            }
+        }
         else if (statusText == "cancelled")
+        {
             orders[index].setStatus(OrderStatus::CANCELLED);
+
+            int agentId = orders[index].getDeliveryAgentId();
+            if (agentId != -1)
+            {
+                fileManager.updateDeliveryAgentAvailability(agentId, true);
+            }
+        }
         else
         {
             cout << "Invalid status." << endl;
